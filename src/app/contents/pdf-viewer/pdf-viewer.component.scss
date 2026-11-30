@@ -1,0 +1,104 @@
+.zoomable-div {
+  cursor: default;
+  /* Estilo de cursor por defecto */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.zooming {
+
+  cursor: url('data:image/svg+xml;base64, PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTQxNiAyMDhjMCA0NS45LTE0LjkgODguMy00MCAxMjIuN0w1MDIuNiA0NTcuNGMxMi41IDEyLjUgMTIuNSAzMi44IDAgNDUuM3MtMzIuOCAxMi41LTQ1LjMgMEwzMzAuNyAzNzZjLTM0LjQgMjUuMi03Ni44IDQwLTEyMi43IDQwQzkzLjEgNDE2IDAgMzIyLjkgMCAyMDhTOTMuMSAwIDIwOCAwUzQxNiA5My4xIDQxNiAyMDh6TTIwOCAzNTJhMTQ0IDE0NCAwIDEgMCAwLTI4OCAxNDQgMTQ0IDAgMSAwIDAgMjg4eiIvPjwvc3ZnPg=='), auto;
+  /* Estilo de cursor al hacer zoom */
+}
+
+.paginator {
+  position: fixed;
+  top: 10px;
+  display: flex;
+  background-color: silver;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 19px;
+
+  .btn-arrow {
+    padding: 0 15px 0 15px;
+    cursor: pointer;
+
+    .left {
+      padding-right: 20px;
+    }
+
+    .right {
+      padding-left: 20px;
+    }
+
+  }
+}
+
+.options-container {
+  position: absolute;
+  top: 34%;
+  display: flex;
+  flex-direction: column;
+  left: 20px;
+  background-color: silver;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30px;
+  overflow: hidden;
+
+  hr {
+    width: 100%;
+    margin: 0;
+  }
+
+  .tooltip-zoom {
+    position: absolute;
+    background-color: white;
+    border-radius: 30px;
+    border: 1px solid;
+  }
+
+  .option-button {
+    padding: 10px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: rgb(177 176 176);
+    }
+  }
+}
+
+.static-pdf-container {
+  height: 100%;
+
+  .static-pages {
+    height: 100%;
+    display: flex;
+
+    canvas {
+      width: auto !important;
+      height: 100%;
+    }
+  }
+}
+
+.rubrica-box {
+  z-index: 999;
+  background-color: transparent;
+  position: absolute;
+  bottom: 0;
+
+}
+
+.beatAnimation {
+  animation: heartbeat 1.5s infinite;
+}
+
+.forStaticPages {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+}

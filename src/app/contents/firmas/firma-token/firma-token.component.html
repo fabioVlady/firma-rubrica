@@ -1,0 +1,160 @@
+<div class="card mb-0 m-0 p-0">
+  <div class="card-body pb-0 pt-0">
+    <embed src="" type="application/pdf" class="my-0" #archSubir width="100%" height="200px" [hidden]="_Doc64 === undefined" *ngIf="false" />
+    <div>
+      Debe tener instalado y debidamente configurado el programa <b>Jacobitus Total version 1.0.2</b> para que la rúbrica sea visible.
+    </div>
+    <button class="btn btn-outline-warning w-100 mb-2" (click)="refresh()">
+      <i class="fa-solid fa-arrows-rotate"></i> Identificar Token y Archivo
+    </button>
+    <form>
+      <div class="row mb-2">
+        <div class="col-lg-2">
+          <label for="tokens" class="form-label align-items-center">
+            Tokens
+          </label>
+        </div>
+        <div class="col-lg-10">
+          <select id="tokens" class="form-select form-select-sm" [disabled]="disableBtnFirma">
+            <option>Token Desconectado</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="col-lg-2">
+          <label for="pass" class="form-label">Contraseña</label>
+        </div>
+        <input type="password" (input)="restartTitular()" />
+        <button class="btn btn-outline-warning" (click)="obtToken()">aaaaaaaaaaaa</button>
+        <div class="col-lg-10">
+          <div class="input-group">
+            <input id="pass" type="password" class="form-control form-control-sm {{ validpass }}" (input)="restartTitular()" [disabled]="disableBtnFirma"
+              required />
+
+            <button id="actualizar" type="submit" (click)="obtenerDatosToken()" style="border-radius: 0 5px 5px 0" class="btn btn-primary btn-sm"
+              [disabled]="disableBtnFirma">
+              Verificar
+            </button>
+            <div class="invalid-feedback" *ngIf="passCorrect === true">
+              Contraseña Requerida.
+            </div>
+            <div class="invalid-feedback" *ngIf="passCorrect === false">
+              Contraseña Incorrecta.
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="card mb-0 m-0" style="
+          color: #016191;
+          background-color: rgb(255, 255, 255);
+          border: 1px solid #85858550;
+          padding: 0 2% 0 2%;
+        " *ngIf="titular !== undefined">
+        <div class="card-header text-center bg-transparent mt-2 pt-0" style="border-bottom: 1px solid #016191">
+          <h5 class="card-title text-center my-0">{{ titular.titular.CN }}</h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="row">
+            <div class="col">
+              <div class="row">
+                <div class="col" style="max-width: max-content">
+                  <p class="card-text mb-0"><b>Cargo:</b></p>
+                </div>
+                <div class="col">
+                  <p class="card-text mb-0">{{ titular.titular.T }}</p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col" style="max-width: max-content">
+                  <p class="card-text mb-0"><b>Emisor:</b></p>
+                </div>
+                <div class="col">
+                  <p class="card-text mb-0">{{ titular.emisor.CN }}</p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col" style="max-width: max-content">
+                  <p class="card-text mb-0"><b>Empresa:</b></p>
+                </div>
+                <div class="col">
+                  <p class="card-text mb-0">{{ titular.titular.O }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="row">
+                <div class="col" style="max-width: max-content">
+                  <p class="card-text mb-0"><b>Nro Documento:</b></p>
+                </div>
+                <div class="col">
+                  <p class="card-text mb-0">
+                    {{ titular.titular.uidNumber }} {{ titular.titular.UID }}
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col" style="max-width: max-content">
+                  <p class="card-text mb-0"><b>Tipo Documento:</b></p>
+                </div>
+                <div class="col">
+                  <p class="card-text mb-0">
+                    {{ titular.titular.dnQualifier }}
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col" style="max-width: max-content">
+                  <p class="card-text mb-0"><b>Correo:</b></p>
+                </div>
+                <div class="col">
+                  <p class="card-text mb-0">
+                    {{ titular.titular.EmailAddress }}
+                  </p>
+                </div>
+              </div>
+              <div class="row m-0 p-0">
+                <div class="col m-0 p-0">
+                  <div class="row">
+                    <div class="col" style="max-width: max-content">
+                      <p class="card-text mb-0"><b>Desde:</b></p>
+                    </div>
+                    <div class="col">
+                      <p class="card-text mb-0">
+                        {{ titular.validez.desde | date : "dd/MM/yyyy" }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col m-0 p-0">
+                  <div class="row">
+                    <div class="col" style="max-width: max-content">
+                      <p class="card-text mb-0"><b>Hasta:</b></p>
+                    </div>
+                    <div class="col">
+                      <p class="card-text mb-0">
+                        {{ titular.validez.hasta | date : "dd/MM/yyyy" }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col" style="max-width: max-content">
+                  <p class="card-text mb-0"><b>Unidad:</b></p>
+                </div>
+                <div class="col">
+                  <p class="card-text mb-0">{{ titular.titular.OU }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <div class="text-center mt-2 mb-0 p-0">
+        <button id="firmar" (click)="firmarPdfToken()" type="button" class="btn btn-primary" [disabled]="disableBtnFirma">
+          <i class="fa-solid fa-signature"></i> Firmar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

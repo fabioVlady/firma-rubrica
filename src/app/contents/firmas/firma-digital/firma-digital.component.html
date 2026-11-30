@@ -1,0 +1,165 @@
+<div class=" mb-0 m-0 p-0">
+  <!-- <div class="card-header text-center">
+    <h3 style="color: #016191" class="mb-0">Firma Digital Gestora Pública</h3>
+  </div> -->
+  <!-- <div class="card-body"> -->
+  <embed src="" type="application/pdf" class="my-0" #archSubir width="100%" height="200px"
+    [hidden]="pdfSinFirmar === undefined" />
+  <button class="btn btn-outline-warning w-100 mb-2" (click)="refresh()">
+    <i class="fa-solid fa-arrows-rotate"></i> Identificar Token y Archivo
+  </button>
+  <form [formGroup]="form">
+    <div class="row mb-2">
+      <div class="col-sm-2">
+        <label for="tokens" class="form-label">Tokens Conectados</label>
+      </div>
+      <div class="col-sm-10">
+        <select class="form-select" id="slot" formControlName="slot" [ngClass]="form.get('slot') | fieldStatus"
+          aria-readonly="true">
+          <option *ngIf="listaTokens.length < 1" [ngValue]="null" selected>No encontrado</option>
+          <option *ngFor="let item of listaTokens" [ngValue]="item.slot">{{item.slot}} {{item.name}}</option>
+        </select>
+        <small *ngIf="form.get('slot') | fieldError as errorMsj" class="rojo">{{ errorMsj }}</small>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-sm-2">
+        <label for="pin" class="form-label">Contraseña</label>
+      </div>
+      <div class="col-sm-7 col-md-8">
+        <!-- <div class="input-group"> -->
+        <!-- <input id="pin" type="password" class="form-control" (input)="restartTitular()" [disabled]="disableBtnFirma" required /> -->
+        <input type="password" class="form-control" (input)="restartTitular()" placeholder="Contraseña"
+          formControlName="pin" [ngClass]="form.get('pin') | fieldStatus" />
+        <small *ngIf="form.get('pin') | fieldError as errorMsj" class="rojo">{{ errorMsj }}</small>
+        <!-- </div> -->
+      </div>
+      <div class="col-sm-3 col-md-2 mt-3 mt-sm-0">
+        <button type="submit" (click)="getInfoToken()" class="btn btn-outline-vivido w-100">
+          <i class="fa-regular fa-file-powerpoint"></i> Verificar
+        </button>
+      </div>
+    </div>
+  </form>
+  <!-- </div> -->
+  <div class="card mb-0 " style="
+          color: #016191;
+          background-color: #eff6ff;
+          border-top: 1px solid #85858550;
+          border-left: 1px solid #85858550;
+        " *ngIf="titular !== undefined">
+    <div class="card-header text-center bg-transparent mt-2 pt-0" style="border-bottom: 1px solid #fff">
+      <h5 class="card-title text-center my-0">{{ titular.titular.CN }}</h5>
+    </div>
+    <div class="card-body">
+      <div class="row mb-0">
+        <div class="col">
+          <div class="row">
+            <div class="col" style="max-width: max-content">
+              <p class="card-text mb-0"><b>Cargo:</b></p>
+            </div>
+            <div class="col">
+              <p class="card-text mb-0">{{ titular.titular.T }}</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col" style="max-width: max-content">
+              <p class="card-text mb-0"><b>Emisor:</b></p>
+            </div>
+            <div class="col">
+              <p class="card-text mb-0">{{ titular.emisor.CN }}</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col" style="max-width: max-content">
+              <p class="card-text mb-0"><b>Empresa:</b></p>
+            </div>
+            <div class="col">
+              <p class="card-text mb-0">{{ titular.titular.O }}</p>
+            </div>
+          </div>
+          <div class="row mb-0">
+            <div class="col" style="max-width: max-content">
+              <p class="card-text mb-0"><b>Certificado:</b></p>
+            </div>
+            <div class="col">
+              <p class="card-text mb-0">{{ titular.titular.description }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="row">
+            <div class="col" style="max-width: max-content">
+              <p class="card-text mb-0"><b>Nro Documento:</b></p>
+            </div>
+            <div class="col">
+              <p class="card-text mb-0">
+                {{ titular.titular.uidNumber }} {{ titular.titular.UID }}
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col" style="max-width: max-content">
+              <p class="card-text mb-0"><b>Tipo Documento:</b></p>
+            </div>
+            <div class="col">
+              <p class="card-text mb-0">
+                {{ titular.titular.dnQualifier }}
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col" style="max-width: max-content">
+              <p class="card-text mb-0"><b>Correo:</b></p>
+            </div>
+            <div class="col">
+              <p class="card-text mb-0">
+                {{ titular.titular.EmailAddress }}
+              </p>
+            </div>
+          </div>
+          <div class="row m-0 p-0">
+            <div class="col m-0 p-0">
+              <div class="row">
+                <div class="col" style="max-width: max-content">
+                  <p class="card-text mb-0"><b>Desde:</b></p>
+                </div>
+                <div class="col">
+                  <p class="card-text mb-0">
+                    {{ titular.validez.desde | date : "dd/MM/yyyy" }}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col m-0 p-0">
+              <div class="row">
+                <div class="col" style="max-width: max-content">
+                  <p class="card-text mb-0"><b>Hasta:</b></p>
+                </div>
+                <div class="col">
+                  <p class="card-text mb-0">
+                    {{ titular.validez.hasta | date : "dd/MM/yyyy" }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-0">
+            <div class="col" style="max-width: max-content">
+              <p class="card-text mb-0"><b>Unidad:</b></p>
+            </div>
+            <div class="col">
+              <p class="card-text mb-0">{{ titular.titular.OU }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="text-center my-2 p-0" *ngIf="titular !== undefined">
+    <button id="firmar" (click)="firmarPdfToken()" type="button" class="btn btn-outline-vivido"
+      [disabled]="titular === undefined && form.invalid">
+      <i class="fa-solid fa-signature"></i> Firmar
+    </button>
+  </div>
+</div>

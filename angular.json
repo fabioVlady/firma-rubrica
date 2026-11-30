@@ -17,6 +17,13 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
+            "allowedCommonJsDependencies": [
+              "pako",
+              "sweetalert2",
+              "pdfjs-dist",
+              "pdf-lib",
+              "html2canvas"
+            ],
             "outputPath": "dist/ext-jac-front",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -30,22 +37,26 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss"
+              "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+              "src/styles.scss",
+              "src/assets/style/bootstrapv5/bootstrap.min.css"
             ],
-            "scripts": []
+            "scripts": [
+              "src/assets/style/bootstrapv5/bootstrap.bundle.min.js"
+            ]
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumWarning": "2mb",
+                  "maximumError": "2mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "1mb",
+                  "maximumError": "1mb"
                 }
               ],
               "outputHashing": "all"
@@ -100,5 +111,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "12103372-ce91-4379-bf30-7bc3983dbbdf"
   }
 }

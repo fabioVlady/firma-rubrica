@@ -1,0 +1,38 @@
+<div class="w-75 m-auto">
+  <h1 class="text-center">Team Linux</h1>
+  <div class="input-group mb-3">
+    <!-- <label class="input-group-text" for="inputGroupFile01">Upload</label> -->
+    <input type="file" class="form-control" id="inputGroupFile01" (change)="onFileSelectedFirmar($event)" accept=".pdf">
+  </div>
+  <!-- <div class="file-selector">
+    <input type="file" (change)="onFileSelectedFirmar($event)" accept=".pdf" />
+    <span *ngIf="selectedFileFirmar">Archivo seleccionado: {{ selectedFileFirmar.name }}</span>
+    <span *ngIf="!selectedFileFirmar">No se ha seleccionado ningún archivo</span>
+  </div> -->
+  <div class="w-100 text-center">
+    <button class="btn btn-outline-vivido" (click)="openPDFModalFirmar()">firmar</button>
+  </div>
+
+  <div class="previewer" *ngIf="showPDFFirmar">
+    <div class="previewer-content">
+      <div *ngIf="
+          selectedFileFirmar &&
+          selectedFileFirmar.tipoArchivo.indexOf('pdf') !== -1
+        " style="height: 100%">
+        <app-pdf-viewer [withFirma]="true" [isStaticPages]="true" [selectedFileToPreview]="selectedFileFirmar"
+          (obtenerPdfActualizado)="obternerPdfActualizado($event)"></app-pdf-viewer>
+      </div>
+      <div class="lateral-options">
+        <div class="option close-preview box-with-tooltip-center" (click)="closePDFModalFirmar()">
+          <i class="fa-solid fa-x"></i>
+          <div class="tooltip-text">Cerrar</div>
+        </div>
+        <div class="option box-with-tooltip-center" *ngIf="selectedFileFirmarActualizado" [class.beat]="true"
+          style="background-color: #63e982" (click)="abrirConfirmacionGuardarFirma()">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <div class="tooltip-text">Guardar Firma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

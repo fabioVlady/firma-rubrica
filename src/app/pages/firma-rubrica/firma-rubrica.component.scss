@@ -1,0 +1,225 @@
+.badge {
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: inherit;
+  font-weight: bold !important;
+  cursor: pointer;
+  position: relative;
+}
+
+
+.badge-primary1 {
+  border-color: #398bf7;
+  color: #398bf7;
+}
+
+.badge-asignado1 {
+  border-color: #7460ee;
+  color: #7460ee;
+}
+
+.badge-enejecucion1 {
+  border-color: #2c96bf;
+  color: #2c96bf;
+}
+
+.badge-ejecutado1 {
+  border-color: #cf3721;
+  color: #cf3721;
+}
+
+.badge-pendiente1 {
+  border-color: #06d79c;
+  color: #06d79c;
+}
+
+.badge-observado1 {
+  border-color: #eb8a3e;
+  color: #eb8a3e;
+}
+
+.badge-rechazado1 {
+  border-color: #ffb22b;
+  color: #ffb22b;
+}
+
+.badge-firmando1 {
+  border-color: orange;
+  color: orange;
+}
+
+.badge-primary2 {
+  border-color: #398bf7;
+  background-color: #398bf7;
+  color: #ffffff;
+}
+
+.badge-asignado2 {
+  border-color: #7460ee;
+  background-color: #7460ee;
+  color: #ffffff;
+}
+
+.badge-enejecucion2 {
+  border-color: #2c96bf;
+  background-color: #2c96bf;
+  color: #ffffff;
+}
+
+.badge-ejecutado2 {
+  border-color: #cf3721;
+  background-color: #cf3721;
+  color: #ffffff;
+}
+
+.badge-pendiente2 {
+  border-color: #06d79c;
+  background-color: #06d79c;
+  color: #ffffff;
+}
+
+.badge-observado2 {
+  border-color: #eb8a3e;
+  background-color: #eb8a3e;
+  color: #ffffff;
+}
+
+.badge-rechazado2 {
+  border-color: #ffb22b;
+  background-color: #ffb22b;
+  color: #ffffff;
+}
+
+.badge-primary1:hover {
+  border-color: #398bf7;
+  background-color: #398bf7;
+  color: #ffffff;
+}
+
+.badge-asignado1:hover {
+  border-color: #7460ee;
+  background-color: #7460ee;
+  color: #ffffff;
+}
+
+.badge-enejecucion1:hover {
+  border-color: #2c96bf;
+  background-color: #2c96bf;
+  color: #ffffff;
+}
+
+.badge-ejecutado1:hover {
+  border-color: #cf3721;
+  background-color: #cf3721;
+  color: #ffffff;
+}
+
+.badge-pendiente1:hover {
+  border-color: #06d79c;
+  background-color: #06d79c;
+  color: #ffffff;
+}
+
+.badge-observado1:hover {
+  border-color: #eb8a3e;
+  background-color: #eb8a3e;
+  color: #ffffff;
+}
+
+.badge-rechazado1:hover {
+  border-color: #ffb22b;
+  background-color: #ffb22b;
+  color: #ffffff;
+}
+
+.badge-firmando1:hover {
+  border-color: orange;
+  background-color: orange;
+  color: #ffffff;
+}
+
+.badge:hover {
+  .burbuja {
+    display: block;
+  }
+}
+
+
+.abierto {
+  color: green;
+}
+
+.cerrado {
+  color: red;
+}
+
+tr {
+  word-break: break-word;
+}
+
+table thead tr {
+  th {
+    padding: 15px !important;
+  }
+
+  td input {
+    width: 100%;
+  }
+}
+
+table tbody tr th,
+td {
+  padding: 20px !important;
+}
+
+.referencia-box {
+  position: relative;
+
+  &:hover {
+    .burbuja {
+      display: block;
+    }
+  }
+
+  .burbuja {
+    right: auto;
+
+    &::after {
+      left: 3vh;
+      right: 96vh;
+    }
+  }
+}
+
+.float-indicator {
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  background: red;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// .file-selector {
+//   background-color: red;
+//   position: relative;
+//   height: 100%;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   cursor: pointer;
+
+//   input[type="file"] {
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     width: 100%;
+//     height: 100%;
+//     opacity: 0;
+//     cursor: pointer;
+//   }
+// }
