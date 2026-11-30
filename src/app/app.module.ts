@@ -4,7 +4,6 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { PdfViewerComponent } from './contents/pdf-viewer/pdf-viewer.component';
-import { FirmaTokenComponent } from './contents/firmas/firma-token/firma-token.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { FirmaRubricaComponent } from './pages/firma-rubrica/firma-rubrica.component';
 import { HttpClientModule } from '@angular/common/http';
@@ -16,7 +15,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
   declarations: [
     AppComponent,
     PdfViewerComponent,
-    FirmaTokenComponent,
     FirmaRubricaComponent,
     FirmaDigitalComponent,
     FieldStatusPipe,

@@ -81,8 +81,6 @@
           <!-- <app-firma-pad
             (firma_base64)="recuperaFirmaB64($event)"
           ></app-firma-pad> -->
-          <!-- <app-firma-token *ngIf="activamodalfirmadigital" [rubricaData]="rubricaData" [docSinFirmar]="selectedFileToPreview.preview"
-            (docFirmado)="recuperaDocb64($event)"></app-firma-token> -->
           <app-firma-digital *ngIf="activamodalfirmadigital" [rubricaData]="rubricaData"
             [pdfSinFirmar]="selectedFileToPreview.preview" (docFirmado)="recuperaDocb64($event)"></app-firma-digital>
         </div>
